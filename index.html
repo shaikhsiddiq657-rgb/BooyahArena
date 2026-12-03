@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>BOOYAH ARENA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{background:#19191f;padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #333}
+.logo{font-size:22px;font-weight:900;color:#ff303b}
+.logo span{color:white}
+.menu{color:white;background:#292930;border:0;padding:10px 15px;border-radius:8px}
+.hero{padding:28px 18px;background:linear-gradient(135deg,#321015,#111116 70%)}
+.hero h1{font-size:29px;margin:0 0 10px}
+.hero p{color:#ccc;font-size:14px}
+.tag{color:#ff515b;font-weight:bold}
+.section{padding:18px}
+.section h2{font-size:19px}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mode{background:#202027;border:1px solid #383840;border-radius:12px;padding:18px 12px;text-align:center}
+.mode b{display:block;margin-top:8px}
+.mode small{color:#aaa}
+.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}
+.tab{background:#24242b;color:white;border:0;padding:11px 15px;border-radius:8px;white-space:nowrap}
+.tab.active{background:#e92d38}
+.match{background:#202027;border:1px solid #383840;border-radius:12px;padding:16px;margin:12px 0}
+.match h3{margin:0 0 12px}
+.info{display:flex;justify-content:space-between;color:#bbb;font-size:13px;margin:9px 0}
+.join{width:100%;background:#ed303b;color:white;border:0;padding:12px;border-radius:8px;font-weight:bold;margin-top:10px}
+.join:disabled{background:#555}
+.notice{font-size:12px;color:#aaa;line-height:1.5}
+nav{position:sticky;bottom:0;background:#19191f;border-top:1px solid #393940;display:flex;justify-content:space-around;padding:14px 3px}
+nav a{color:white;text-decoration:none;font-size:12px;text-align:center}
+footer{text-align:center;color:#888;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BOOYAH <span>ARENA</span></div>
+<button class="menu" onclick="alert('Welcome to BOOYAH ARENA!')">☰</button>
+</header>
+
+<section class="hero">
+<div class="tag">FREE FIRE MAX COMMUNITY</div>
+<h1>PLAY. COMPETE. WIN.</h1>
+<p>Welcome to BOOYAH ARENA. Explore tournaments, matches and leaderboards.</p>
+</section>
+
+<section class="section" id="home">
+<h2>🎮 Tournament Modes</h2>
+<div class="modes">
+<div class="mode">🗺️<b>Full Map</b><small>Battle Royale</small></div>
+<div class="mode">⚔️<b>CS 1V1</b><small>Clash Squad</small></div>
+<div class="mode">🐺<b>Lone Wolf</b><small>Solo Battle</small></div>
+<div class="mode">👥<b>FF Squad</b><small>Team Battle</small></div>
+<div class="mode">🏆<b>BR Survival</b><small>Survival Match</small></div>
+<div class="mode">🔥<b>CS 2V2</b><small>Duo Battle</small></div>
+</div>
+</section>
+
+<section class="section" id="matches">
+<h2>🏆 Tournaments</h2>
+<div class="tabs">
+<button class="tab active" onclick="showTab(this,'upcoming')">Upcoming</button>
+<button class="tab" onclick="showTab(this,'ongoing')">Ongoing</button>
+<button class="tab" onclick="showTab(this,'results')">Results</button>
+</div>
+<div id="tournamentList"></div>
+</section>
+
+<section class="section" id="download">
+<h2>📲 Download App</h2>
+<p class="notice">BOOYAH ARENA Android app is being prepared. The official APK download will appear here after its release.</p>
+<button class="join" disabled>APK COMING SOON</button>
+</section>
+
+<footer>
+BOOYAH ARENA<br>
+Community tournament platform<br><br>
+Not affiliated with or endorsed by Garena.
+</footer>
+
+<nav>
+<a href="#home">🏠<br>Home</a>
+<a href="#matches">🏆<br>Matches</a>
+<a href="#download">📥<br>Download</a>
+</nav>
+
+<script>
+const tournaments={
+upcoming:[['BR Squad Tournament','Battle Royale','To be announced','Registration opening soon'],['CS 1V1 Battle','Clash Squad','To be announced','Coming soon']],
+ongoing:[['No live matches','Updates will appear here','—','Check back soon']],
+results:[['No results published','Tournament results','—','Results will appear here']]
+};
+function showTab(btn,type){
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+const list=document.getElementById('tournamentList');
+list.innerHTML=tournaments[type].map(t=>`
+<div class="match">
+<h3>${t[0]}</h3>
+<div class="info"><span>Mode</span><b>${t[1]}</b></div>
+<div class="info"><span>Schedule</span><b>${t[2]}</b></div>
+<p class="notice">${t[3]}</p>
+</div>`).join('');
+}
+showTab(document.querySelector('.tab'),'upcoming');
+</script>
+</body>
+</html>
