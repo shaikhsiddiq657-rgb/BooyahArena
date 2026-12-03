@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOOYAH ARENA Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{background:#1c1c22;padding:20px;color:#ff4055;font-size:24px;font-weight:bold}
+main{padding:18px;max-width:700px;margin:auto}
+h2{margin-top:25px}
+.card{background:#222229;padding:18px;border-radius:13px;margin:12px 0;border:1px solid #383840}
+input,select{width:100%;padding:13px;margin:8px 0;background:#15151b;color:white;border:1px solid #555;border-radius:8px}
+button{background:#ed3049;color:white;border:0;padding:13px;border-radius:8px;font-weight:bold;width:100%;margin-top:10px}
+.stat{display:flex;gap:10px}
+.stat div{flex:1;background:#25252c;padding:18px;border-radius:10px;text-align:center}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>🔥 BOOYAH ARENA <small>ADMIN PANEL</small></header>
+<main>
+<h2>🏆 Dashboard</h2>
+<div class="stat">
+<div><h2>0</h2><small>Tournaments</small></div>
+<div><h2>0</h2><small>Players</small></div>
+</div>
+
+<div class="card">
+<h2>➕ Create Tournament</h2>
+<input id="name" placeholder="Tournament Name">
+<select id="mode">
+<option>Full Map</option>
+<option>CS 1V1</option>
+<option>CS 2V2</option>
+<option>FF Squad</option>
+<option>Lone Wolf</option>
+</select>
+<input id="date" type="date">
+<input id="time" type="time">
+<input id="fee" type="number" placeholder="Entry Fee ₹ (0 for free)">
+<input id="prize" placeholder="Prize Pool ₹">
+<button onclick="createTournament()">CREATE TOURNAMENT</button>
+</div>
+
+<div class="card">
+<h2>📋 Tournament List</h2>
+<div id="tournaments">No tournaments created yet.</div>
+</div>
+
+<div class="card">
+<h2>📢 Admin Notice</h2>
+<p>Manage tournaments, match schedules and winners here.</p>
+<small>Demo interface. Changes are not yet saved online.</small>
+</div>
+</main>
+<script>
+function createTournament(){
+const name=document.getElementById('name').value.trim();
+const mode=document.getElementById('mode').value;
+const date=document.getElementById('date').value;
+const time=document.getElementById('time').value;
+const fee=document.getElementById('fee').value;
+const prize=document.getElementById('prize').value;
+if(!name||!date||!time){alert('Please fill tournament name, date and time');return;}
+const card=document.createElement('div');
+card.className='card';
+const title=document.createElement('b');
+title.textContent=name;
+const details=document.createElement('p');
+details.textContent=mode+' | '+date+' | '+time+' | Entry ₹'+(fee||0)+' | Prize ₹'+(prize||0);
+card.append(title,details);
+document.getElementById('tournaments').append(card);
+document.getElementById('name').value='';
+}
+</script>
+</body>
+</html>
