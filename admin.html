@@ -4,28 +4,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOOYAH ARENA Admin</title>
+<title>BOOYAH ARENA ADMIN</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
-header{background:#1c1c22;padding:20px;color:#ff4055;font-size:24px;font-weight:bold}
-main{padding:18px;max-width:700px;margin:auto}
-h2{margin-top:25px}
-.card{background:#222229;padding:18px;border-radius:13px;margin:12px 0;border:1px solid #383840}
-input,select{width:100%;padding:13px;margin:8px 0;background:#15151b;color:white;border:1px solid #555;border-radius:8px}
-button{background:#ed3049;color:white;border:0;padding:13px;border-radius:8px;font-weight:bold;width:100%;margin-top:10px}
-.stat{display:flex;gap:10px}
-.stat div{flex:1;background:#25252c;padding:18px;border-radius:10px;text-align:center}
-small{color:#aaa}
+body{margin:0;background:#10141d;color:white;font-family:Arial;padding:15px}
+header{background:#e63909;padding:20px;border-radius:12px;font-size:22px;font-weight:bold}
+.card{background:#222936;padding:18px;border-radius:12px;margin-top:15px}
+h2{font-size:19px}
+input,select{width:100%;padding:13px;margin:7px 0;background:#151b25;color:white;border:1px solid #555;border-radius:8px}
+button{background:#ed3b09;color:white;border:0;padding:12px;border-radius:8px;font-weight:bold;margin-top:8px}
+.full{width:100%}
+.item{background:#303a49;padding:12px;border-radius:9px;margin:10px 0}
+small{color:#bbb}
 </style>
 </head>
 <body>
-<header>🔥 BOOYAH ARENA <small>ADMIN PANEL</small></header>
-<main>
+
+<header>🔥 BOOYAH ARENA<br><small>ADMIN PANEL</small></header>
+
+<div class="card">
 <h2>🏆 Dashboard</h2>
-<div class="stat">
-<div><h2>0</h2><small>Tournaments</small></div>
-<div><h2>0</h2><small>Players</small></div>
+<p>Total Tournaments: <b id="total">0</b></p>
 </div>
 
 <div class="card">
@@ -40,41 +39,86 @@ small{color:#aaa}
 </select>
 <input id="date" type="date">
 <input id="time" type="time">
-<input id="fee" type="number" placeholder="Entry Fee ₹ (0 for free)">
-<input id="prize" placeholder="Prize Pool ₹">
-<button onclick="createTournament()">CREATE TOURNAMENT</button>
+<input id="fee" type="number" placeholder="Entry Fee ₹">
+<input id="prize" type="number" placeholder="Prize Pool ₹">
+<button class="full" onclick="saveTournament()">CREATE TOURNAMENT</button>
 </div>
 
 <div class="card">
 <h2>📋 Tournament List</h2>
-<div id="tournaments">No tournaments created yet.</div>
+<div id="list">No tournaments yet.</div>
 </div>
 
-<div class="card">
-<h2>📢 Admin Notice</h2>
-<p>Manage tournaments, match schedules and winners here.</p>
-<small>Demo interface. Changes are not yet saved online.</small>
-</div>
-</main>
 <script>
-function createTournament(){
-const name=document.getElementById('name').value.trim();
-const mode=document.getElementById('mode').value;
-const date=document.getElementById('date').value;
-const time=document.getElementById('time').value;
-const fee=document.getElementById('fee').value;
-const prize=document.getElementById('prize').value;
-if(!name||!date||!time){alert('Please fill tournament name, date and time');return;}
-const card=document.createElement('div');
-card.className='card';
-const title=document.createElement('b');
-title.textContent=name;
-const details=document.createElement('p');
-details.textContent=mode+' | '+date+' | '+time+' | Entry ₹'+(fee||0)+' | Prize ₹'+(prize||0);
-card.append(title,details);
-document.getElementById('tournaments').append(card);
-document.getElementById('name').value='';
+let tournaments=JSON.parse(localStorage.getItem("booyah")||"[]");
+let editing=-1;
+
+function saveTournament(){
+let name=document.getElementById("name").value.trim();
+let mode=document.getElementById("mode").value;
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+let fee=document.getElementById("fee").value;
+let prize=document.getElementById("prize").value;
+
+if(!name||!date||!time||fee===""||prize===""){
+alert("Please fill all details");
+return;
 }
+
+let item={name,mode,date,time,fee,prize};
+if(editing<0)tournaments.push(item);
+else tournaments[editing]=item;
+
+localStorage.setItem("booyah",JSON.stringify(tournaments));
+editing=-1;
+document.querySelector("button.full").innerText="CREATE TOURNAMENT";
+["name","date","time","fee","prize"].forEach(id=>document.getElementById(id).value="");
+render();
+alert("Tournament saved!");
+}
+
+function render(){
+document.getElementById("total").innerText=tournaments.length;
+let list=document.getElementById("list");
+list.innerHTML="";
+if(!tournaments.length){list.innerText="No tournaments yet.";return;}
+tournaments.forEach((t,i)=>{
+let div=document.createElement("div");
+div.className="item";
+let title=document.createElement("b");
+title.textContent=t.name;
+let details=document.createElement("p");
+details.textContent=t.mode+" | "+t.date+" | "+t.time+" | Entry ₹"+t.fee+" | Prize ₹"+t.prize;
+let edit=document.createElement("button");
+edit.textContent="EDIT";
+edit.onclick=()=>editTournament(i);
+let del=document.createElement("button");
+del.textContent="DELETE";
+del.style.marginLeft="10px";
+del.onclick=()=>deleteTournament(i);
+div.append(title,details,edit,del);
+list.appendChild(div);
+});
+}
+
+function editTournament(i){
+let t=tournaments[i];
+["name","date","time","fee","prize"].forEach((id,j)=>document.getElementById(id).value=[t.name,t.date,t.time,t.fee,t.prize][j]);
+document.getElementById("mode").value=t.mode;
+editing=i;
+document.querySelector("button.full").innerText="UPDATE TOURNAMENT";
+window.scrollTo(0,0);
+}
+
+function deleteTournament(i){
+if(confirm("Delete this tournament?")){
+tournaments.splice(i,1);
+localStorage.setItem("booyah",JSON.stringify(tournaments));
+render();
+}
+}
+render();
 </script>
 </body>
 </html>
